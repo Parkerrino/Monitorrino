@@ -23,6 +23,8 @@ def collect_stats():
             "used": disk.used,
             "total": disk.total
         },
+
+        
         "network": {
             "sent": net.bytes_sent,
             "recv": net.bytes_recv

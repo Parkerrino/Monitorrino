@@ -44,6 +44,17 @@ def stats():
     # Return all client stats
     with lock:
         return jsonify(client_stats)
+    
+
+def alerting_system():
+    if psutil.cpu_percent() > 80:
+        print("ALERT: High CPU usage detected!")
+    if psutil.virtual_memory().percent > 80:
+        print("ALERT: High Memory usage detected!")
+    if psutil.disk_usage('/').percent > 90:
+        print("ALERT: High Disk usage detected!")
+    threading.Timer(60, alerting_system).start()
+
 
 def main():
     server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
